@@ -1,0 +1,21 @@
+details {
+    background-color: #D1F0F8;
+    padding: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+details[open] {
+    background-color: #AFFFEB;
+}
+summary:focus {outline: none;}
+summary:focus-visible {outline: 3px dotted #ff0060;}
+summary {
+    padding: 10px;
+}
+sup {
+    color: tomato;
+}
+.verse {
+    font-style: italic;
+}
