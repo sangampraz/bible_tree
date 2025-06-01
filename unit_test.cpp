@@ -9,11 +9,9 @@
 #include <iomanip>
 #include <vector>
 #include <fstream>
-#include <string>
 
 using std::cout;
 using std::endl;
-using std::string;
 using std::fixed;
 using std::setw;
 using std::left;
@@ -181,26 +179,26 @@ int main(int argc, char *argv[]) {
             "# This file will be used for the first phase of unit tests\n"
             "# I wrote this file thinking about dinner\n"
             "\n"
-            "Volume I 1:1    Coding is fun.\n"
-            "Volume I 1:2    Much, much fun.\n"
-            "Volume I 1:3    Is it possible to come to existence without essence ?\n"
-            "Volume I 1:4    A rock exists, but until someone decides what it is it doesn't have an essence.\n"
-            "Volume I 2:1    I used to regularly dream that I was able to fly.\n"
-            "Volume I 2:2    Tom Petty used to sing {Learning to Fly.}\n"
-            "Volume I 2:3    Joe Satriani plays {Flying in a blue dream.}\n"
-            "Volume I 2:4    Everything that is and will ever be has been conceived before anything was at all.\n"
-            "Volume I 2:5    What is existence?\n"
+            "Volume I 1:1\tCoding is fun.\n"
+            "Volume I 1:2\tMuch, much fun.\n"
+            "Volume I 1:3\tIs it possible to come to existence without essence ?\n"
+            "Volume I 1:4\tA rock exists, but until someone decides what it is it doesn't have an essence.\n"
+            "Volume I 2:1\tI used to regularly dream that I was able to fly.\n"
+            "Volume I 2:2\tTom Petty used to sing {Learning to Fly.}\n"
+            "Volume I 2:3\tJoe Satriani plays {Flying in a blue dream.}\n"
+            "Volume I 2:4\tEverything that is and will ever be has been conceived before anything was at all.\n"
+            "Volume I 2:5\tWhat is existence?\n"
             "# Some of the statements here are random lines\n"
             "# Some other statements I took from some courses I am currently taking\n"
             "# So... maybe some of these will not make sense... because it doesn't make sense!\n"
-            "Volume II 1:1   The world goes round and round.\n"
-            "Volume II 1:2   It will eventually fall to the sun under its gravitational field.\n"
+            "Volume II 1:1\tThe world goes round and round.\n"
+            "Volume II 1:2\tIt will eventually fall to the sun under its gravitational field.\n"
             "\n"
-            "Volume II 1:3   But before that happens, it is more likely that the sun will expand and burn the planet.\n"
-            "Volume II 1:4   However, we can decide that the sun will not expand, since we can decide its essence.\n"
-            "Volume II 1:5   In any case, it will happen in a future very far away.\n"
-            "Volume II 2:1   Nobody has seen an electron, therefore it doesn't exist.\n"
-            "Volume III 1:1  I wonder if we are ever going to be able to go to another human-inhabitable planet.\n"
+            "Volume II 1:3\tBut before that happens, it is more likely that the sun will expand and burn the planet.\n"
+            "Volume II 1:4\tHowever, we can decide that the sun will not expand, since we can decide its essence.\n"
+            "Volume II 1:5\tIn any case, it will happen in a future very far away.\n"
+            "Volume II 2:1\tNobody has seen an electron, therefore it doesn't exist.\n"
+            "Volume III 1:1\tI wonder if we are ever going to be able to go to another human-inhabitable planet.\n"
     );
     stringstream EXPECTED_OUTPUT (
         "Bible (The Test)\n"
@@ -249,9 +247,9 @@ int main(int argc, char *argv[]) {
     vector<Verse*> verses;
 
     const string QUERY_ONE[] = {
-        "(2) Volume I 2:2    Tom Petty used to sing {Learning to Fly.}",
-        "(3) Volume I 2:3    Joe Satriani plays {Flying in a blue dream.}",
-        "(4) Volume I 2:4    Everything that is and will ever be has been conceived before anything was at all."
+        "(2) Tom Petty used to sing {Learning to Fly.}",
+        "(3) Joe Satriani plays {Flying in a blue dream.}",
+        "(4) Everything that is and will ever be has been conceived before anything was at all."
     };
 
     verses = bible->Query("Volume I 2:2-4");
@@ -266,7 +264,7 @@ int main(int argc, char *argv[]) {
     }else{
         Test(false, "Query 1 verse count incorrect");
     }
-    const string QUERY_TWO = "(1) Volume III 1:1  I wonder if we are ever going to be able to go to another human-inhabitable planet.";
+    const string QUERY_TWO = "(1) I wonder if we are ever going to be able to go to another human-inhabitable planet.";
     verses = bible->Query("Volume III 1:1");
     if (verses.size() == 1) {
         Test(verses[0]->ToString() == QUERY_TWO, "Verse Matched, single verse query");
