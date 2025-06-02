@@ -1,5 +1,5 @@
 #include "bible_tree_node.h"
-
+#include <string>
 
 BibleTreeNode::BibleTreeNode() : _parent(nullptr) {
 }
@@ -15,10 +15,9 @@ BibleTreeNode& BibleTreeNode::operator=(const BibleTreeNode& rhs) {
 
 
 BibleTreeNode::~BibleTreeNode() {
-    for (int i = 0; i < GetChildCount(); i++) {
-      delete GetChild(i);
+    for (unsigned int i = 0; i < _children.size(); ++i) {
+        delete _children[i];
     }
-    _children.clear();
 }
 
 
