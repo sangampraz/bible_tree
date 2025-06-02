@@ -48,6 +48,7 @@ Bible::Bible(istream& input, const string& translation) {
         string verseText;
         getline(iss, verseText);
         verseText.erase(0, verseText.find_first_not_of(" "));
+        verseText.erase(verseText.find_last_not_of(" \t") + 1);
 
         size_t colon = chapterAndVerse.find(':');
         if (colon == string::npos) continue;
