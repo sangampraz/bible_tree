@@ -165,12 +165,12 @@ vector<Verse*> Bible::Query(const string& query) const {
     string chapterStr = query.substr(spacePos + 1, colonPos - spacePos - 1);
     string verseStr = query.substr(colonPos + 1);
 
-    for (size_t i = 0; i < chapterStr.length(); ++i) {                                       // validate chapter
+    for (size_t i = 0; i < chapterStr.length(); i++) {                                       // validate chapter
         if (!isdigit(chapterStr[i]))
             return result;
     }
 
-    for (size_t i = 0; i < verseStr.length(); ++i) {                                        // validate verse
+    for (size_t i = 0; i < verseStr.length(); i++) {                                        // validate verse
         if (!isdigit(verseStr[i]) && verseStr[i] != '-')
             return result;
     }
@@ -184,11 +184,11 @@ vector<Verse*> Bible::Query(const string& query) const {
         string startStr = verseStr.substr(0, dashPos);
         string endStr = verseStr.substr(dashPos + 1);
 
-        for (size_t i = 0; i < startStr.length(); ++i) {
+        for (size_t i = 0; i < startStr.length(); i++) {
             if (!isdigit(startStr[i]))
                 return result;
         }
-        for (size_t i = 0; i < endStr.length(); ++i) {
+        for (size_t i = 0; i < endStr.length(); i++) {
             if (!isdigit(endStr[i]))
                 return result;
         }
@@ -198,13 +198,13 @@ vector<Verse*> Bible::Query(const string& query) const {
     }
 
     // Traverse the tree and collect matching verse
-    for (unsigned int i = 0; i < _root->GetChildCount(); ++i) {
+    for (unsigned int i = 0; i < _root->GetChildCount(); i++) {
         Book* book = dynamic_cast<Book*>(_root->GetChild(i));
         if (book && book->GetName() == bookName) {
-            for (unsigned int j = 0; j < book->GetChildCount(); ++j) {
+            for (unsigned int j = 0; j < book->GetChildCount(); j++) {
                 Chapter* chapter = dynamic_cast<Chapter*>(book->GetChild(j));
                 if (chapter && chapter->GetNumber() == chapterNum) {
-                    for (unsigned int k = 0; k < chapter->GetChildCount(); ++k) {
+                    for (unsigned int k = 0; k < chapter->GetChildCount(); k++) {
                         Verse* verse = dynamic_cast<Verse*>(chapter->GetChild(k));
                         if (verse) {
                             unsigned int num = verse->GetNumber();
